@@ -1,0 +1,106 @@
+{
+  "name": "ai-novel-writer",
+  "displayName": "AI Novel Writer Assistant",
+  "description": "AI-assisted novel writing environment with vertical text support.",
+  "version": "0.0.1",
+  "publisher": "asa-fct",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taminatotomonori/ai-novel-writer"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:novelWriter.editor"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "novelWriter.toggleDirection",
+        "title": "Novel: 縦書き/横書き切り替え"
+      },
+      {
+        "command": "novelWriter.analyzeSelection",
+        "title": "Novel: AIで選択範囲を推敲/質問"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "novelWriter.editor",
+        "displayName": "Novel Writing Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.txt"
+          },
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "AI Novel Writer",
+      "properties": {
+        "novelWriter.fontFamily": {
+          "type": "string",
+          "default": "'Shippori Mincho', 'Hiragino Mincho ProN', serif",
+          "description": "執筆画面のフォント"
+        },
+        "novelWriter.fontSize": {
+          "type": "number",
+          "default": 18,
+          "description": "フォントサイズ (px)"
+        },
+        "novelWriter.writingDirection": {
+          "type": "string",
+          "enum": [
+            "vertical-rl",
+            "horizontal-tb"
+          ],
+          "default": "vertical-rl",
+          "description": "デフォルトの執筆方向 (vertical-rl: 縦書き, horizontal-tb: 横書き)"
+        },
+        "novelWriter.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini または OpenAI のAPIキー",
+          "scope": "application"
+        },
+        "novelWriter.aiProvider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "openai"
+          ],
+          "default": "gemini",
+          "description": "使用するAIプロバイダー"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "novelWriter.analyzeSelection",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^16.x",
+    "typescript": "^5.0.0"
+  }
+}
